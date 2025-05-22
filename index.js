@@ -1,7 +1,7 @@
 const express = require('express');
 const cors = require('cors');
 const app = express();
-const { MongoClient, ServerApiVersion } = require('mongodb');
+const { MongoClient, ServerApiVersion, ObjectId } = require('mongodb');
 require('dotenv').config();
 const port = process.env.PORT || 5000;
 
@@ -36,15 +36,27 @@ async function run() {
 // Decleare database -(step-1)
  const freelanceCollection = client.db('frelanceDB').collection('tasks')
 
+//Create method declared 
 app.post('/tasks', async(req,res)=>{
   const newTask =req.body;
   console.log(newTask);
-
   const result = await freelanceCollection.insertOne(newTask);
   res.send(result);
 });
 
+// get-READ method declared
+app.get('/tasks',async(req,res)=>{
+  const result = await freelanceCollection.find().toArray()
+  res.send(result);
+})
+// specific data-get
+app.get('/tasks/:id', async(req,res)=>{
+const id = req.params.id;
+ const query = { _id: new ObjectId(id) };
 
+ const result = await freelanceCollection.findOne(query);
+ res.send(result);
+})
 
     // Send a ping to confirm a successful connection
     await client.db("admin").command({ ping: 1 });
