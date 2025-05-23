@@ -58,7 +58,24 @@ const id = req.params.id;
  res.send(result);
 })
 
-    // Send a ping to confirm a successful connection
+// sort by earliest deadline --with get method
+app.get('/tasks/featured', async (req, res) => {
+  try {
+    const tasks = await freelanceCollection
+      .find()
+      .sort({ deadline: 1 }) // sort by earliest deadline
+      .limit(6)
+      .toArray();
+
+    res.send(tasks);
+  } catch (error) {
+    res.status(500).send({ error: 'Failed to fetch featured tasks' });
+  }
+});
+
+
+
+// Send a ping to confirm a successful connection
     await client.db("admin").command({ ping: 1 });
     console.log("Pinged your deployment. You successfully connected to MongoDB!");
   } finally {
