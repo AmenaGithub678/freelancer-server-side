@@ -63,7 +63,7 @@ app.get('/tasks/featured', async (req, res) => {
   try {
     const tasks = await freelanceCollection
       .find()
-      .sort({ deadline: 1 }) // sort by earliest deadline
+      .sort({ deadline: 1 }) // sorting for earliest deadline
       .limit(6)
       .toArray();
 
@@ -74,6 +74,21 @@ app.get('/tasks/featured', async (req, res) => {
 });
 
 
+app.patch("/tasks/:id/bid", async (req, res) => {
+  const { id } = req.params;
+  const result = await freelanceCollection.updateOne(
+    { _id: new ObjectId(id) },
+    { $inc: { bid: 1 } }
+  );
+  res.send(result);
+});
+
+//get method for ---own data read
+app.get('/task/:email',async(req,res)=>{
+  const email = req.params.email;
+  const query = await freelanceCollection.find(query).toArray();
+  req.send(result)
+})
 
 // Send a ping to confirm a successful connection
     await client.db("admin").command({ ping: 1 });
