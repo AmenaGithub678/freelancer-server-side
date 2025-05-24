@@ -88,7 +88,9 @@ app.get('/task/:email',async(req,res)=>{
   const email = req.params.email;
   const query ={email: email}
   const result = await freelanceCollection.find(query).toArray();
+  console.log(result,email);
   res.send(result)
+  
 })
 
 // update - put method
