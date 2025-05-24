@@ -86,9 +86,36 @@ app.patch("/tasks/:id/bid", async (req, res) => {
 //get method for ---own data read
 app.get('/task/:email',async(req,res)=>{
   const email = req.params.email;
-  const query = await freelanceCollection.find(query).toArray();
-  req.send(result)
+  const query ={email: email}
+  const result = await freelanceCollection.find(query).toArray();
+  res.send(result)
 })
+
+// update - put method
+app.put('/tasks/:id', async(req,res)=>{
+  const id = req.params.id;
+  const filter = { _id: new ObjectId(id) }
+    const options = { upsert: true };
+    const updateCoffee = req.body;
+  const updateDoc = {
+      $set: updateCoffee 
+    }
+    const result = await freelanceCollection.updateOne(filter,updateDoc,options);
+      res.send(result);
+
+})
+
+
+// delete method
+app.delete('/tasks/:id',async(req,res)=>{
+  console.log(req.params);
+
+  const id = req.params.id;
+  const query = {_id: new ObjectId(id)}
+    const result = await freelanceCollection.deleteOne(query);
+  res.send(result);
+})
+
 
 // Send a ping to confirm a successful connection
     await client.db("admin").command({ ping: 1 });
